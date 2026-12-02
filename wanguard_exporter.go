@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	version string = "1.8"
+	version string = "1.9"
 )
 
 type collectorsList struct {
