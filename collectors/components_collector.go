@@ -35,7 +35,10 @@ func (c *ComponentsCollector) Collect(ch chan<- prometheus.Metric) {
 		}
 
 		for _, component := range components {
-			var params map[string]string
+			// Only status is needed; WanGuard 9.0 also returns nested objects (e.g. peers on BGP Connectors)
+			var params struct {
+				Status string `json:"status"`
+			}
 
 			err := c.wgClient.GetParsed(component["href"]+"/status", &params)
 			if err != nil {
@@ -43,7 +46,7 @@ func (c *ComponentsCollector) Collect(ch chan<- prometheus.Metric) {
 				continue
 			}
 
-			if params["status"] == "Active" {
+			if params.Status == "Active" {
 				ch <- prometheus.MustNewConstMetric(c.ComponentStatus, prometheus.GaugeValue, 1, component[category+"_name"], category)
 			} else {
 				ch <- prometheus.MustNewConstMetric(c.ComponentStatus, prometheus.GaugeValue, 0, component[category+"_name"], category)
