@@ -39,7 +39,7 @@ func TestMain(m *testing.M) {
 	})
 
 	mux.HandleFunc("/wanguard-api/v1/bgp_connectors/1/status", func(w http.ResponseWriter, r *http.Request) {
-		if _, err := w.Write([]byte(`{"status": "Active"}`)); err != nil {
+		if _, err := w.Write([]byte(`{"status": "Active", "health_checker": "Disabled", "peers_status": "Not monitored", "peers": {"href": "/wanguard-api/v1/bgp_connectors/1/peers"}}`)); err != nil {
 			log.Errorln(err.Error())
 		}
 	})

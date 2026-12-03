@@ -1,4 +1,4 @@
-EXPORTER_VERSION=1.8
+EXPORTER_VERSION=1.9
 PACKAGES_DIR=compiled_packages
 
 all: test build clean
